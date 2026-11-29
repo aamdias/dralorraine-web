@@ -1,0 +1,240 @@
+.page {
+    --page-gutter: clamp(1rem, 5vw, 3.25rem);
+    display: grid;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 1rem var(--page-gutter) 2rem;
+    background: var(--opening-background);
+}
+
+.profile {
+    width: 100%;
+    max-width: 31rem;
+    margin-inline: auto;
+}
+
+.masthead {
+    @apply flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 border-b border-copper/30;
+    padding-bottom: 0.75rem;
+    margin-bottom: 0.875rem;
+}
+
+.brand {
+    @apply flex items-center gap-3 font-medium uppercase text-copper-dark;
+    font-size: 0.75rem;
+    letter-spacing: 0.19em;
+
+    span {
+        @apply border-l border-copper/30 pl-3;
+    }
+}
+
+.registration {
+    @apply whitespace-nowrap text-stone;
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+}
+
+.layout {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.portrait {
+    @apply relative bg-sand;
+    aspect-ratio: 5 / 4;
+    margin-inline: calc(-1 * var(--page-gutter));
+
+    img {
+        object-fit: cover;
+        object-position: 50% 20%;
+    }
+
+    &::after {
+        @apply pointer-events-none absolute border border-paper/60;
+        content: "";
+        inset: 0.375rem;
+    }
+}
+
+.content {
+    min-width: 0;
+
+    h1 {
+        @apply m-0 font-display font-light;
+        font-size: clamp(2.25rem, 11vw, 3.5rem);
+        line-height: 1;
+        letter-spacing: -0.035em;
+
+        em {
+            @apply text-copper-dark;
+        }
+    }
+}
+
+.links {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 1.25rem;
+
+    h2 {
+        @apply mb-2.5 flex items-center gap-3 font-sans font-medium text-copper-dark;
+        font-size: 0.875rem;
+        line-height: 1.5;
+        letter-spacing: 0;
+
+        &::after {
+            @apply flex-1 bg-copper/30;
+            content: "";
+            height: 1px;
+        }
+    }
+}
+
+.primary,
+.city,
+.website {
+    @apply flex items-center;
+    min-height: 3.5rem;
+    transition: background-color 180ms ease, border-color 180ms ease,
+        color 180ms ease;
+}
+
+.primary {
+    @apply gap-3.5 border border-ink bg-ink text-paper;
+    min-height: 4.5rem;
+    padding: 0.75rem 1rem;
+
+    &:hover {
+        @apply border-copper-dark bg-copper-dark;
+    }
+
+    .detail {
+        @apply text-rose;
+    }
+
+    &:hover .detail {
+        @apply text-paper;
+    }
+}
+
+.primaryIcon {
+    @apply grid flex-none place-items-center border border-paper/25 text-rose;
+    width: 2.625rem;
+    height: 2.625rem;
+    font-size: 1.25rem;
+}
+
+.label,
+.detail {
+    display: block;
+    line-height: 1.4;
+}
+
+.label {
+    @apply font-medium;
+}
+
+.detail {
+    @apply mt-0.5 text-stone;
+    font-size: 0.875rem;
+}
+
+.icon {
+    @apply flex-none text-copper-dark;
+    width: 1.125rem;
+    height: 1.125rem;
+}
+
+.cities {
+    @apply m-0 grid list-none gap-2 p-0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.city {
+    @apply justify-between gap-1.5 border border-copper/30 bg-paper/70 text-ink;
+    padding: 0.625rem clamp(0.625rem, 3vw, 1rem);
+
+    &:hover {
+        @apply border-copper-dark bg-paper text-copper-dark;
+    }
+}
+
+.website {
+    @apply gap-3.5 border-y border-copper/30 text-ink;
+    padding: 0.625rem 1rem;
+
+    &:hover {
+        @apply bg-paper text-copper-dark;
+    }
+}
+
+@media (min-width: 540px) {
+    .page {
+        @apply place-items-center;
+        padding-block: 2.25rem;
+    }
+
+    .portrait {
+        aspect-ratio: 3 / 2;
+        margin-inline: 0;
+    }
+}
+
+@media (min-width: 840px) {
+    .profile {
+        max-width: 66rem;
+    }
+
+    .masthead {
+        padding-bottom: 1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .layout {
+        grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
+        gap: clamp(2.5rem, 6vw, 5rem);
+        align-items: center;
+    }
+
+    .portrait {
+        aspect-ratio: 7 / 9;
+        order: 1;
+        align-self: stretch;
+
+        img {
+            object-position: 50% 34%;
+        }
+
+        &::after {
+            inset: 0.625rem;
+        }
+    }
+
+    .content {
+        padding-block: 1.5rem;
+
+        h1 {
+            font-size: clamp(3.75rem, 6.2vw, 5.5rem);
+            line-height: 0.86;
+
+            em {
+                display: block;
+                margin-top: 0.1em;
+            }
+        }
+    }
+
+    .links {
+        gap: 1.5rem;
+        margin-top: clamp(1.75rem, 3.5vw, 2.75rem);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .primary,
+    .city,
+    .website {
+        transition: none;
+    }
+}
