@@ -10,6 +10,7 @@ import { consultationWhatsAppUrl } from "@utils/consultationContact";
 import { SITE } from "@utils/site";
 
 const portrait = "/images/home/lo-8185-hd.jpg";
+const siteDomain = new URL(SITE.url).hostname;
 const cities = ["Campinas", "São Paulo"];
 
 export default function Links() {
@@ -24,92 +25,100 @@ export default function Links() {
             />
             <main className={`${siteStyles.site} ${styles.page}`}>
                 <div className={styles.profile}>
-                    <div className={styles.portrait}>
-                        <Image
-                            src={portrait}
-                            alt=""
-                            fill
-                            priority
-                            sizes="(min-width: 1080px) 446px, (min-width: 760px) 42vw, (min-width: 540px) 480px, 100vw"
-                        />
-                    </div>
+                    <header className={styles.masthead}>
+                        <div className={styles.brand}>
+                            <Monogram decorative className="h-7 w-auto" />
+                            <span>Dermatologia</span>
+                        </div>
+                        <span className={styles.registration}>
+                            CRM-SP 218676
+                        </span>
+                    </header>
 
-                    <div className={styles.content}>
-                        <header className={styles.intro}>
-                            <div className={styles.brand}>
-                                <Monogram decorative className="h-7 w-auto" />
-                                <span>Dermatologia</span>
-                            </div>
+                    <div className={styles.layout}>
+                        <div className={styles.portrait}>
+                            <Image
+                                src={portrait}
+                                alt=""
+                                fill
+                                priority
+                                sizes="(min-width: 1160px) 480px, (min-width: 840px) 43vw, (min-width: 540px) 496px, 100vw"
+                            />
+                        </div>
+
+                        <div className={styles.content}>
                             <h1>
                                 Dra. Lorraine <em>Souza</em>
                             </h1>
-                            <p>CRM-SP 218676</p>
-                        </header>
 
-                        <nav
-                            className={styles.links}
-                            aria-label="Links da Dra. Lorraine"
-                        >
-                            <a
-                                className={`${styles.link} ${styles.primary}`}
-                                href={consultationWhatsAppUrl(
-                                    "Olá, Dra. Lorraine! Gostaria de agendar uma consulta online. Você pode me informar como funciona?"
-                                )}
+                            <nav
+                                className={styles.links}
+                                aria-label="Links da Dra. Lorraine"
                             >
-                                <span>
-                                    <span className={styles.label}>
-                                        Consulta online
+                                <a
+                                    className={styles.primary}
+                                    href={consultationWhatsAppUrl(
+                                        "Olá, Dra. Lorraine! Gostaria de agendar uma consulta online. Você pode me informar como funciona?"
+                                    )}
+                                >
+                                    <span className={styles.primaryIcon}>
+                                        <FaWhatsapp aria-hidden="true" />
                                     </span>
-                                    <span className={styles.detail}>
-                                        Agende pelo WhatsApp
+                                    <span>
+                                        <span className={styles.label}>
+                                            Consulta online
+                                        </span>
+                                        <span className={styles.detail}>
+                                            Agende pelo WhatsApp
+                                        </span>
                                     </span>
-                                </span>
-                                <FaWhatsapp
-                                    aria-hidden="true"
-                                    className={styles.icon}
-                                />
-                            </a>
+                                </a>
 
-                            <section aria-labelledby="links-procedimentos">
-                                <h2 id="links-procedimentos">
-                                    Procedimentos presenciais
-                                </h2>
-                                <ul className={styles.cities}>
-                                    {cities.map((city) => (
-                                        <li key={city}>
-                                            <a
-                                                className={styles.link}
-                                                href={consultationWhatsAppUrl(
-                                                    `Olá, Dra. Lorraine! Gostaria de marcar uma avaliação para um procedimento em ${city}. Você pode me informar os horários disponíveis?`
-                                                )}
-                                                aria-label={`Procedimentos em ${city} pelo WhatsApp`}
-                                            >
-                                                <span className={styles.label}>
-                                                    {city}
-                                                </span>
-                                                <FaWhatsapp
-                                                    aria-hidden="true"
-                                                    className={styles.icon}
-                                                />
-                                            </a>
-                                        </li>
-                                    ))}
-                                </ul>
-                            </section>
+                                <section aria-labelledby="links-procedimentos">
+                                    <h2 id="links-procedimentos">
+                                        Procedimentos presenciais
+                                    </h2>
+                                    <ul className={styles.cities}>
+                                        {cities.map((city) => (
+                                            <li key={city}>
+                                                <a
+                                                    className={styles.city}
+                                                    href={consultationWhatsAppUrl(
+                                                        `Olá, Dra. Lorraine! Gostaria de marcar uma avaliação para um procedimento em ${city}. Você pode me informar os horários disponíveis?`
+                                                    )}
+                                                    aria-label={`Procedimentos em ${city} pelo WhatsApp`}
+                                                >
+                                                    <span
+                                                        className={styles.label}
+                                                    >
+                                                        {city}
+                                                    </span>
+                                                    <FaWhatsapp
+                                                        aria-hidden="true"
+                                                        className={styles.icon}
+                                                    />
+                                                </a>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </section>
 
-                            <Link
-                                href="/"
-                                className={`${styles.link} ${styles.website}`}
-                            >
-                                <span className={styles.label}>
-                                    Conheça meu site
-                                </span>
-                                <FiGlobe
-                                    aria-hidden="true"
-                                    className={styles.icon}
-                                />
-                            </Link>
-                        </nav>
+                                <Link href="/" className={styles.website}>
+                                    <FiGlobe
+                                        aria-hidden="true"
+                                        className={styles.icon}
+                                    />
+                                    <span>
+                                        <span className={styles.label}>
+                                            Conheça meu site
+                                        </span>
+                                        <span className={styles.detail}>
+                                            {siteDomain}
+                                        </span>
+                                    </span>
+                                </Link>
+                            </nav>
+                        </div>
                     </div>
                 </div>
             </main>
