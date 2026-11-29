@@ -1,0 +1,178 @@
+.page {
+    display: grid;
+    min-height: 100vh;
+    min-height: 100svh;
+    background: var(--opening-background);
+}
+
+.profile {
+    @apply bg-paper;
+    width: 100%;
+    max-width: 30rem;
+    margin-inline: auto;
+}
+
+.portrait {
+    @apply relative bg-sand;
+    aspect-ratio: 17 / 10;
+
+    img {
+        object-fit: cover;
+        object-position: 50% 20%;
+    }
+}
+
+.content {
+    padding: 1.5rem clamp(1.25rem, 6vw, 2.5rem) 2rem;
+}
+
+.brand {
+    @apply flex items-center gap-3 font-medium uppercase tracking-label text-copper-dark;
+    font-size: 0.75rem;
+
+    span {
+        @apply border-l border-line pl-3;
+    }
+}
+
+.intro h1 {
+    @apply my-2 font-display font-light;
+    font-size: clamp(2.45rem, 11.5vw, 3.75rem);
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+
+    em {
+        @apply text-copper-dark;
+    }
+}
+
+.intro p {
+    @apply m-0 text-stone;
+    font-size: 0.8125rem;
+    letter-spacing: 0.05em;
+}
+
+.links {
+    @apply grid gap-5;
+    margin-top: 1.375rem;
+
+    h2 {
+        @apply mb-2 font-sans font-medium text-copper-dark;
+        font-size: 0.875rem;
+        line-height: 1.5;
+        letter-spacing: 0;
+    }
+}
+
+.link {
+    @apply flex items-center justify-between gap-4 border border-line px-4 text-ink;
+    min-height: 3.375rem;
+    padding-block: 0.625rem;
+    transition: background-color 180ms ease, border-color 180ms ease;
+
+    &:hover {
+        @apply border-copper bg-sand;
+    }
+}
+
+.primary {
+    @apply border-ink bg-ink text-paper;
+    min-height: 4.25rem;
+
+    &:hover {
+        @apply border-copper-dark bg-copper-dark;
+    }
+}
+
+.label,
+.detail {
+    display: block;
+    line-height: 1.4;
+}
+
+.label {
+    @apply font-medium;
+}
+
+.detail {
+    @apply mt-0.5 text-rose;
+    font-size: 0.875rem;
+}
+
+.icon {
+    @apply flex-none text-copper-dark;
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+.primary .icon,
+.primary:hover .detail {
+    @apply text-paper;
+}
+
+.cities {
+    @apply m-0 grid list-none gap-2 p-0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    .link {
+        column-gap: 0.375rem;
+        padding-inline: clamp(0.625rem, 3vw, 1rem);
+    }
+}
+
+.website {
+    @apply bg-sand;
+
+    &:hover {
+        @apply bg-paper;
+    }
+}
+
+@media (min-width: 540px) {
+    .page {
+        @apply place-items-center;
+        padding: 2rem;
+    }
+
+    .profile {
+        @apply border border-line;
+    }
+}
+
+@media (min-width: 760px) {
+    .profile {
+        @apply grid;
+        max-width: 64rem;
+        min-height: 34rem;
+        grid-template-columns: minmax(0, 9fr) minmax(0, 7fr);
+    }
+
+    .portrait {
+        aspect-ratio: auto;
+        order: 1;
+
+        img {
+            object-position: 50% 35%;
+        }
+    }
+
+    .content {
+        align-self: center;
+        padding: clamp(1.75rem, 5vw, 4.25rem);
+    }
+
+    .intro h1 {
+        font-size: clamp(2.5rem, 5.6vw, 3.875rem);
+        margin-block: 0.875rem 0.5rem;
+    }
+
+    .links {
+        margin-top: 2rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .link {
+        transition: none;
+    }
+}
